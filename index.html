@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Pemarkahan Balapan & Padang 2026</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:20px;
+}
+
+h1,h2{
+    text-align:center;
+}
+
+.container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input, select, button{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+
+.merah{
+    background:#ffdddd;
+}
+
+.biru{
+    background:#dde8ff;
+}
+
+.kuning{
+    background:#fff7c2;
+}
+
+.hijau{
+    background:#ddffdd;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏆 Sistem Pemarkahan Balapan & Padang 2026</h1>
+
+<div class="container">
+<h2>Pendaftaran Peserta</h2>
+
+<input type="text" id="nama" placeholder="Nama Peserta">
+
+<select id="rumah">
+<option>Merah</option>
+<option>Biru</option>
+<option>Kuning</option>
+<option>Hijau</option>
+</select>
+
+<button onclick="daftarPeserta()">Daftar</button>
+
+<table id="jadualPeserta">
+<tr>
+<th>Bil</th>
+<th>Nama</th>
+<th>Rumah</th>
+</tr>
+</table>
+</div>
+
+<div class="container">
+<h2>Keputusan Acara</h2>
+
+<input type="text" id="namaAcara" placeholder="Nama Acara">
+
+<select id="emas"></select>
+<select id="perak"></select>
+<select id="gangsa"></select>
+
+<button onclick="simpanKeputusan()">Simpan Keputusan</button>
+
+<table id="jadualKeputusan">
+<tr>
+<th>Acara</th>
+<th>Emas</th>
+<th>Perak</th>
+<th>Gangsa</th>
+</tr>
+</table>
+</div>
+
+<div class="container">
+<h2>Kedudukan Rumah Sukan</h2>
+
+<table id="jadualMarkah">
+<tr>
+<th>Rumah</th>
+<th>Emas</th>
+<th>Perak</th>
+<th>Gangsa</th>
+<th>Markah</th>
+</tr>
+
+<tr class="merah">
+<td>Merah</td>
+<td id="merahEmas">0</td>
+<td id="merahPerak">0</td>
+<td id="merahGangsa">0</td>
+<td id="merahMarkah">0</td>
+</tr>
+
+<tr class="biru">
+<td>Biru</td>
+<td id="biruEmas">0</td>
+<td id="biruPerak">0</td>
+<td id="biruGangsa">0</td>
+<td id="biruMarkah">0</td>
+</tr>
+
+<tr class="kuning">
+<td>Kuning</td>
+<td id="kuningEmas">0</td>
+<td id="kuningPerak">0</td>
+<td id="kuningGangsa">0</td>
+<td id="kuningMarkah">0</td>
+</tr>
+
+<tr class="hijau">
+<td>Hijau</td>
+<td id="hijauEmas">0</td>
+<td id="hijauPerak">0</td>
+<td id="hijauGangsa">0</td>
+<td id="hijauMarkah">0</td>
+</tr>
+</table>
+
+<h2 id="johan">🏆 Johan Keseluruhan : -</h2>
+
+</div>
+
+<script>
+
+let peserta = [];
+
+let markah = {
+Merah:{emas:0, perak:0, gangsa:0},
+Biru:{emas:0, perak:0, gangsa:0},
+Kuning:{emas:0, perak:0, gangsa:0},
+Hijau:{emas:0, perak:0, gangsa:0}
+};
+
+function daftarPeserta(){
+
+let nama = document.getElementById("nama").value;
+let rumah = document.getElementById("rumah").value;
+
+if(nama==""){
+alert("Masukkan nama peserta");
+return;
+}
+
+peserta.push({
+nama:nama,
+rumah:rumah
+});
+
+kemaskiniPeserta();
+
+document.getElementById("nama").value="";
+}
+
+function kemaskiniPeserta(){
+
+let jadual = document.getElementById("jadualPeserta");
+
+jadual.innerHTML=`
+<tr>
+<th>Bil</th>
+<th>Nama</th>
+<th>Rumah</th>
+</tr>
+`;
+
+let emas=document.getElementById("emas");
+let perak=document.getElementById("perak");
+let gangsa=document.getElementById("gangsa");
+
+emas.innerHTML="";
+perak.innerHTML="";
+gangsa.innerHTML="";
+
+peserta.forEach((p,index)=>{
+
+jadual.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${p.nama}</td>
+<td>${p.rumah}</td>
+</tr>
+`;
+
+emas.innerHTML+=`<option>${p.nama}</option>`;
+perak.innerHTML+=`<option>${p.nama}</option>`;
+gangsa.innerHTML+=`<option>${p.nama}</option>`;
+
+});
+
+}
+
+function simpanKeputusan(){
+
+let acara=document.getElementById("namaAcara").value;
+
+if(acara==""){
+alert("Masukkan nama acara");
+return;
+}
+
+let emas=document.getElementById("emas").value;
+let perak=document.getElementById("perak").value;
+let gangsa=document.getElementById("gangsa").value;
+
+let jadual=document.getElementById("jadualKeputusan");
+
+jadual.innerHTML+=`
+<tr>
+<td>${acara}</td>
+<td>${emas}</td>
+<td>${perak}</td>
+<td>${gangsa}</td>
+</tr>
+`;
+
+beriMarkah(emas,"emas");
+beriMarkah(perak,"perak");
+beriMarkah(gangsa,"gangsa");
+
+kiraMarkah();
+
+document.getElementById("namaAcara").value="";
+}
+
+function beriMarkah(nama,pingat){
+
+let pesertaCari=peserta.find(p=>p.nama===nama);
+
+if(!pesertaCari) return;
+
+markah[pesertaCari.rumah][pingat]++;
+}
+
+function kiraMarkah(){
+
+for(let rumah in markah){
+
+let emas=markah[rumah].emas;
+let perak=markah[rumah].perak;
+let gangsa=markah[rumah].gangsa;
+
+let jumlah=(emas*5)+(perak*3)+(gangsa*1);
+
+document.getElementById(rumah.toLowerCase()+"Emas").innerHTML=emas;
+document.getElementById(rumah.toLowerCase()+"Perak").innerHTML=perak;
+document.getElementById(rumah.toLowerCase()+"Gangsa").innerHTML=gangsa;
+document.getElementById(rumah.toLowerCase()+"Markah").innerHTML=jumlah;
+}
+
+tentukanJohan();
+}
+
+function tentukanJohan(){
+
+let johan="";
+let tertinggi=-1;
+
+for(let rumah in markah){
+
+let jumlah=
+(markah[rumah].emas*5)+
+(markah[rumah].perak*3)+
+(markah[rumah].gangsa*1);
+
+if(jumlah>tertinggi){
+tertinggi=jumlah;
+johan=rumah;
+}
+}
+
+document.getElementById("johan").innerHTML=
+"🏆 Johan Keseluruhan : " + johan +
+" (" + tertinggi + " markah)";
+}
+
+</script>
+
+</body>
+</html>
